@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas for $0</title>
+<meta name="description" content="Turn forgotten gift cards into Christmas presents.">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body class="landing">
+__ICONS__
+<header class="nav">
+  <a class="brand" href="/"><svg class="bow" aria-hidden="true"><use href="#i-bow"/></svg>Christmas for $0</a>
+  <a class="btn btn-soft" href="/wallet">Open wallet</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>Christmas, paid for by your junk drawer.</h1>
+      <p class="lede">Add the gift cards you forgot about. Grok Bot finds the presents, and you approve every dollar.</p>
+      <a class="btn btn-main btn-big" href="/wallet">Add a gift card</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="gcard t-plum stack-3"><span class="g-store">ColourPop</span><span class="g-bal">$10</span></div>
+      <div class="gcard t-navy stack-2"><span class="g-store">Brooklinen</span><span class="g-bal">$25</span></div>
+      <div class="gcard t-ink stack-1 wrapped"><span class="g-store">Death Wish Coffee</span><span class="g-bal">$35</span><i class="rib-v"></i><i class="rib-h"></i><svg class="g-bow"><use href="#i-bow"/></svg></div>
+    </div>
+  </section>
+
+  <section class="steps" aria-labelledby="how">
+    <h2 id="how">From the drawer to under the tree</h2>
+    <ol>
+      <li><h3>Add your cards</h3><p>Type in the store, balance and number. 1Password keeps them safe.</p></li>
+      <li><h3>Grok Bot goes shopping</h3><p>It finds real gifts, works out the cheapest mix and fills the carts.</p></li>
+      <li><h3>You say yes</h3><p>Nothing gets spent until you approve it here, on your own laptop.</p></li>
+    </ol>
+  </section>
+
+  <section class="see" aria-labelledby="see">
+    <div class="see-copy">
+      <h2 id="see">The AI never sees your card number.</h2>
+      <p id="see-text" aria-live="polite">This is the whole card, the way 1Password keeps it.</p>
+      <div class="seg" role="group" aria-label="Choose a view">
+        <button type="button" data-view="vault" aria-pressed="true">In 1Password</button>
+        <button type="button" data-view="ai" aria-pressed="false">What Grok Bot sees</button>
+      </div>
+    </div>
+    <div class="gcard t-pine see-card" id="see-card">
+      <span class="g-store">Your gift card</span>
+      <dl>
+        <div class="secret"><dt>Card number</dt><dd>0000 1234 0000 5678</dd></div>
+        <div class="secret"><dt>PIN</dt><dd>0000 1234</dd></div>
+        <div><dt>Balance</dt><dd>$25.00</dd></div>
+        <div><dt>Expires</dt><dd>Dec 31, 2026</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="last">
+    <svg class="bow" aria-hidden="true"><use href="#i-bow"/></svg>
+    <h2>What's hiding in your drawer?</h2>
+    <a class="btn btn-main btn-big" href="/wallet">Open your wallet</a>
+  </section>
+</main>
+<footer>Built at Santa's Agenthon with 1Password and Grok Bot. This demo uses made-up cards and simulated payments.</footer>
+<script src="/web/landing.js" defer></script>
+</body>
+</html>

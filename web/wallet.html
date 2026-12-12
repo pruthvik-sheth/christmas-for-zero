@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-key" content="__APP_KEY__">
+<title>Wallet</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body class="app">
+__ICONS__
+<nav class="rail" aria-label="Main">
+  <a class="rail-logo" href="/" aria-label="Christmas for $0, home"><svg class="bow" aria-hidden="true"><use href="#i-bow"/></svg></a>
+  <a href="/" aria-label="Home" title="Home"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></a>
+  <a href="#top" aria-label="Wallet" title="Wallet" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg></a>
+  <a href="#activity" aria-label="Activity" title="Activity"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></a>
+</nav>
+
+<main id="top">
+  <header class="head">
+    <h1>Wallet</h1>
+    <button class="btn btn-soft" id="add" type="button"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Add</button>
+  </header>
+  <p class="offline" id="offline" role="status" hidden>Can't reach the server. Trying again.</p>
+
+  <section id="carousel" class="carousel" aria-label="Your gift cards"></section>
+  <div id="card-info" class="card-info"></div>
+
+  <section id="results" class="panel results" hidden></section>
+  <section id="summary" class="panel" hidden></section>
+  <section id="plan" class="panel" hidden></section>
+  <section id="activity" class="plain">
+    <h2>Activity</h2>
+    <ul id="activity-list" class="rows"></ul>
+  </section>
+</main>
+
+<aside>
+  <section class="side" id="approvals" aria-live="polite"></section>
+  <section class="side">
+    <h2>Ask Grok Bot</h2>
+    <p class="muted">Copy one of these into your chat.</p>
+    <div id="prompts" class="prompts"></div>
+  </section>
+  <section class="side seen">
+    <p class="seen-num" id="seen">0</p>
+    <p><strong>Card numbers seen by AI</strong></p>
+    <p class="muted" id="checked"></p>
+  </section>
+</aside>
+
+<dialog id="approve" class="sheet" aria-labelledby="ap-amount"></dialog>
+
+<dialog id="add-sheet" class="sheet sheet-wide" aria-labelledby="add-title">
+  <form id="add-form" novalidate autocomplete="off">
+    <header class="sheet-head">
+      <h2 id="add-title">Add a gift card</h2>
+      <button type="button" class="round" data-close aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div id="preview" aria-hidden="true"></div>
+    <div class="chips" id="stores" role="group" aria-label="Popular stores"></div>
+    <div class="grid">
+      <label>Store<input name="store" maxlength="40" required data-1p-ignore></label>
+      <label>Website<input name="website" placeholder="store.com" required data-1p-ignore></label>
+      <label>Balance<input name="balance" inputmode="decimal" placeholder="$25.00" required data-1p-ignore></label>
+      <label>Expires<input name="expiry" type="date" required data-1p-ignore></label>
+      <label>Card number<input name="number" class="masked" inputmode="numeric" required data-1p-ignore></label>
+      <label>PIN<input name="pin" class="masked" inputmode="numeric" required data-1p-ignore></label>
+    </div>
+    <p class="error" id="add-error" role="alert"></p>
+    <div class="note"><span>This is a demo, so don't use a real card.</span>
+      <button type="button" class="link" id="fake">Fill in made-up numbers</button></div>
+    <button class="btn btn-main btn-big wide" id="save"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span>Save to 1Password</span></button>
+  </form>
+</dialog>
+
+<dialog id="remove-sheet" class="sheet" aria-labelledby="rm-title">
+  <h2 id="rm-title"></h2>
+  <p class="muted" id="rm-text"></p>
+  <p class="error" id="rm-error" role="alert"></p>
+  <button class="btn btn-danger btn-big wide" id="rm-yes" type="button">Remove card</button>
+  <button class="btn btn-quiet btn-big wide" type="button" data-close>Keep it</button>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="/web/app.js" defer></script>
+</body>
+</html>
